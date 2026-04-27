@@ -46,6 +46,7 @@
         <div class="tabs-container">
             <button class="tab active" data-tab="live-predictor">Live Predictor</button>
             <button class="tab" data-tab="data-analysis">Data Analysis</button>
+            <button class="tab" data-tab="advanced-features">Advanced Features</button>
         </div>
         <div class="tab-divider"></div>
 
@@ -104,6 +105,61 @@
                 </div>
                 <div class="chart-wrapper">
                     <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="advanced-features" class="tab-content">
+            <div class="features-grid">
+                <!-- Group 1 -->
+                <div class="feature-group">
+                    <h3 class="feature-group-title">Temporal & Timing</h3>
+                    <div class="feature-card">
+                        <h4>Market Volatility (VIX)</h4>
+                        <p>India VIX 30-day moving average prior to IPO opening date. Lower volatility generally encourages retail participation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Days Since Last IPO</h4>
+                        <p>Measures IPO clustering or drought. A long gap can create pent-up demand leading to high oversubscription.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Nifty 50 Momentum</h4>
+                        <p>Percentage return of Nifty 50 or Bank Nifty in the 30 days leading up to the IPO. Bullish momentum boosts subscriptions.</p>
+                    </div>
+                </div>
+
+                <!-- Group 2 -->
+                <div class="feature-group">
+                    <h3 class="feature-group-title">Behavioral & Sentiment</h3>
+                    <div class="feature-card">
+                        <h4>Grey Market Premium (GMP) %</h4>
+                        <p>The premium at which IPO shares trade in the unlisted market relative to the issue price. The strongest single predictor of listing gains.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Institutional FOMO Index</h4>
+                        <p>Rate of change in QIB (Qualified Institutional Buyer) subscription from Day 1 to Day 2. High institutional interest signals strong fundamentals.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Retail Affordability Ratio</h4>
+                        <p>Ratio of the Minimum Investment (Lot Size × Price) vs the Average Per Capita Income. Increases participation probability.</p>
+                    </div>
+                </div>
+
+                <!-- Group 3 -->
+                <div class="feature-group">
+                    <h3 class="feature-group-title">Alternative & NLP</h3>
+                    <div class="feature-card">
+                        <h4>DRHP Risk Sentiment Score</h4>
+                        <p>NLP-based sentiment and readability score computed from the "Risk Factors" section of the Draft Red Herring Prospectus.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Social Media Hype</h4>
+                        <p>Number of mentions and sentiment of the company's name on platforms like Twitter/X and financial forums in the 7 days prior.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Peer Performance 90D</h4>
+                        <p>Average 90-day return of top 3 recently listed peers in the same sector. Captures sector-specific rotation & momentum.</p>
+                    </div>
                 </div>
             </div>
         </div>
