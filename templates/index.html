@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPO Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+            <h1>IPO Subscription Predictor</h1>
+            <p>Predict whether an Indian IPO will be oversubscribed based on pre-listing company financials and market data</p>
+        </header>
+
+        <!-- Top Stats Bar -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Model Accuracy</div>
+                <div class="stat-value" id="stat-accuracy">--</div>
+                <div class="stat-subtext">Random Forest (best model)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">ROC-AUC Score</div>
+                <div class="stat-value" id="stat-roc">--</div>
+                <div class="stat-subtext">Strong discriminability</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">IPOs in Dataset</div>
+                <div class="stat-value" id="stat-ipos">--</div>
+                <div class="stat-subtext">NSE + BSE, 2010–2025</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Oversubscribed</div>
+                <div class="stat-value" id="stat-oversub">--</div>
+                <div class="stat-subtext">of all IPOs in data</div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-container">
+            <button class="tab active" data-tab="live-predictor">Live Predictor</button>
+            <button class="tab" data-tab="data-analysis">Data Analysis</button>
+        </div>
+        <div class="tab-divider"></div>
+
+        <!-- Tab Contents -->
+        <div id="live-predictor" class="tab-content active">
+            <div class="predict-card">
+                <div class="card-header">PREDICT IPO SUBSCRIPTION</div>
+                
+                <form id="ipoForm" class="form-grid">
+                    <div class="input-group">
+                        <label>Issue Size (₹ Crores)</label>
+                        <input type="number" id="issue_size" required placeholder="500">
+                    </div>
+                    <div class="input-group">
+                        <label>Offer Price (₹)</label>
+                        <input type="number" id="offer_price" required placeholder="250">
+                    </div>
+                    <div class="input-group">
+                        <label>Year</label>
+                        <input type="number" id="year" required placeholder="2024" min="2010" max="2050">
+                    </div>
+                    <div class="input-group">
+                        <label>Month (1-12)</label>
+                        <input type="number" id="month" required placeholder="6" min="1" max="12">
+                    </div>
+                    
+                    <button type="submit" id="predictBtn">Run Prediction ↗<div class="loader" id="loader"></div></button>
+                </form>
+
+                <div id="resultContent" class="hidden result-area">
+                    <div class="result-header">
+                        Prediction Result: <span id="resultStatus">Oversubscribed</span>
+                    </div>
+                    <div class="result-metrics">
+                        <div class="metric">
+                            <label>Probability</label>
+                            <span id="probabilityText">85%</span>
+                        </div>
+                        <div class="metric">
+                            <label>Confidence</label>
+                            <span id="confidenceValue">High</span>
+                        </div>
+                        <div class="metric">
+                            <label>Inferred Market Sentiment</label>
+                            <span id="momentumValue">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="data-analysis" class="tab-content">
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

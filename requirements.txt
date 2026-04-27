@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+openpyxl
+flask
+joblib
+xgboost
+imbalanced-learn
